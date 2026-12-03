@@ -26,14 +26,39 @@ export function ContactSection({
   const [contact, setContact] = useState("");
   const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [waRedirectUrl, setWaRedirectUrl] = useState("");
+
+  const waDigits = (
+    info.whatsappNumber || siteConfig.whatsappNumber
+  ).replace(/\D/g, "");
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!name.trim() || !contact.trim() || !message.trim()) return;
+    const cleanName = name.trim();
+    const cleanContact = contact.trim();
+    const cleanMessage = message.trim();
+    if (!cleanName || !cleanContact || !cleanMessage) return;
+
+    const text = [
+      `Halo ${info.name},`,
+      "",
+      `Nama: ${cleanName}`,
+      `Kontak: ${cleanContact}`,
+      "Pesan:",
+      cleanMessage,
+    ].join("\n");
+
+    const url = `https://wa.me/${waDigits}?text=${encodeURIComponent(text)}`;
+    setWaRedirectUrl(url);
     setSubmitted(true);
     setName("");
     setContact("");
     setMessage("");
+
+    const opened = window.open(url, "_blank", "noopener,noreferrer");
+    if (!opened) {
+      window.location.href = url;
+    }
   };
 
   return (
@@ -217,10 +242,20 @@ export function ContactSection({
                 {submitted && (
                   <p
                     role="status"
-                    className="inline-flex items-center gap-1.5 font-label text-label-md text-light-secondary"
+                    className="inline-flex flex-wrap items-center gap-1.5 font-label text-label-md text-light-secondary"
                   >
                     <Icon name="check_circle" className="w-4 h-4 shrink-0" />
-                    <span>Pesan terkirim! Tim kami segera menghubungi Anda.</span>
+                    <span>Mengalihkan ke WhatsApp...</span>
+                    {waRedirectUrl && (
+                      <a
+                        href={waRedirectUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline text-light-primary hover:text-light-tertiary"
+                      >
+                        Buka WhatsApp
+                      </a>
+                    )}
                   </p>
                 )}
               </div>
