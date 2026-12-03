@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { siteConfig } from "@/config/site";
 import { Icon } from "@/components/Icon";
 
@@ -17,13 +18,20 @@ interface NavbarProps {
   logoPath?: string;
 }
 
+function getSectionId(href: string): string {
+  const hashIndex = href.indexOf("#");
+  return hashIndex >= 0 ? href.slice(hashIndex + 1) : "";
+}
+
 export function Navbar({
   brandName = siteConfig.name,
   brandSubtitle = siteConfig.subtitle,
   logoPath = siteConfig.logoPath,
 }: NavbarProps) {
+  const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [currentUser, setCurrentUser] = useState<NavUser | null>(null);
+  const [activeSection, setActiveSection] = useState<string>("beranda");
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -52,6 +60,63 @@ export function Navbar({
     };
   }, []);
 
+  useEffect(() => {
+    if (pathname.startsWith("/berita")) {
+      setActiveSection("berita");
+      return;
+    }
+
+    if (pathname !== "/") {
+      setActiveSection("");
+      return;
+    }
+
+    const sectionIds = siteConfig.navItems
+      .map((item) => getSectionId(item.href))
+      .filter(Boolean);
+
+    const updateFromHash = () => {
+      const hash = window.location.hash.replace(/^#/, "");
+      if (hash && sectionIds.includes(hash)) {
+        setActiveSection(hash);
+      }
+    };
+
+    const updateFromScroll = () => {
+      const scrollBottom = window.innerHeight + window.scrollY;
+      const docHeight = document.documentElement.scrollHeight;
+      if (docHeight - scrollBottom < 40 && sectionIds.length > 0) {
+        setActiveSection(sectionIds[sectionIds.length - 1]);
+        return;
+      }
+
+      const offset = 130;
+      let current = sectionIds[0] || "beranda";
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const top = el.getBoundingClientRect().top;
+        if (top <= offset) {
+          current = id;
+        }
+      }
+      setActiveSection(current);
+    };
+
+    updateFromHash();
+    if (!window.location.hash) {
+      updateFromScroll();
+    }
+
+    window.addEventListener("hashchange", updateFromHash);
+    window.addEventListener("scroll", updateFromScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("hashchange", updateFromHash);
+      window.removeEventListener("scroll", updateFromScroll);
+    };
+  }, [pathname]);
+
   const authHref = currentUser
     ? currentUser.role_name === "admin"
       ? "/dashboard"
@@ -69,6 +134,7 @@ export function Navbar({
       <div className="max-w-7xl mx-auto px-page-margin sm:px-8 h-16 md:h-20 flex items-center justify-between gap-4 md:gap-8">
         <Link
           href="/#beranda"
+          onClick={() => setActiveSection("beranda")}
           className="flex items-center gap-2.5 md:gap-3 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md"
         >
           <div className="w-9 h-9 md:w-10 md:h-10 rounded-md overflow-hidden border border-light-outline-variant shrink-0 bg-light-primary">
@@ -96,19 +162,27 @@ export function Navbar({
           aria-label="Navigasi Utama"
           className="hidden md:flex items-center gap-6 lg:gap-8"
         >
-          {siteConfig.navItems.map((item, idx) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm ${
-                idx === 0
-                  ? "text-light-primary hover:text-light-tertiary"
-                  : "text-light-on-surface-variant hover:text-light-primary"
-              }`}
-            >
-              {item.label}
-            </Link>
-          ))}
+          {siteConfig.navItems.map((item) => {
+            const sectionId = getSectionId(item.href);
+            const isActive = activeSection === sectionId;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => {
+                  if (sectionId) setActiveSection(sectionId);
+                }}
+                aria-current={isActive ? "page" : undefined}
+                className={`font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm ${
+                  isActive
+                    ? "text-light-primary hover:text-light-tertiary"
+                    : "text-light-on-surface-variant hover:text-light-primary"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-2 md:gap-3 shrink-0">
@@ -140,18 +214,26 @@ export function Navbar({
           mobileOpen ? "flex" : "hidden"
         } md:hidden px-page-margin py-4 bg-light-surface-container-low border-t border-light-outline-variant flex-col gap-3`}
       >
-        {siteConfig.navItems.map((item, idx) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            onClick={() => setMobileOpen(false)}
-            className={`py-1.5 font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm ${
-              idx === 0 ? "text-light-primary" : "text-light-on-surface"
-            }`}
-          >
-            {item.label}
-          </Link>
-        ))}
+        {siteConfig.navItems.map((item) => {
+          const sectionId = getSectionId(item.href);
+          const isActive = activeSection === sectionId;
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              onClick={() => {
+                if (sectionId) setActiveSection(sectionId);
+                setMobileOpen(false);
+              }}
+              aria-current={isActive ? "page" : undefined}
+              className={`py-1.5 font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm ${
+                isActive ? "text-light-primary" : "text-light-on-surface"
+              }`}
+            >
+              {item.label}
+            </Link>
+          );
+        })}
         <Link
           href={authHref}
           onClick={() => setMobileOpen(false)}

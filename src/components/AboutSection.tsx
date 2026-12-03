@@ -20,7 +20,7 @@ export function AboutSection({ content }: AboutSectionProps) {
   return (
     <section
       id="tentang"
-      className="py-12 md:py-section-lg bg-light-surface-container-low relative overflow-hidden"
+      className="scroll-mt-20 py-12 md:py-section-lg bg-light-surface-container-low relative overflow-hidden"
     >
       <div
         aria-hidden="true"

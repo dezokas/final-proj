@@ -36,7 +36,7 @@ export function ServicesSection({
   return (
     <section
       id="layanan"
-      className="py-12 md:py-section-lg bg-light-surface relative overflow-hidden"
+      className="scroll-mt-20 py-12 md:py-section-lg bg-light-surface relative overflow-hidden"
     >
       <div
         aria-hidden="true"

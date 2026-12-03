@@ -24,7 +24,7 @@ export function HeroSection({ content }: HeroSectionProps) {
   return (
     <section
       id="beranda"
-      className="relative py-10 md:py-section-lg bg-light-surface overflow-hidden"
+      className="scroll-mt-20 relative py-10 md:py-section-lg bg-light-surface overflow-hidden"
     >
       {/* Decorative geometric shapes */}
       <div

@@ -11,6 +11,7 @@ Dokumen ini digunakan setelah website rilis untuk mencatat rencana fitur baru, l
 - *(Belum ada bug tercatat)*
 
 ## Riwayat Perubahan
+- **2026-12-03:** Memperbaiki indikator warna ungu aktif di Navbar (`src/components/Navbar.tsx`) agar otomatis mengikuti section aktif saat diklik maupun saat scroll (termasuk halaman `/berita`), serta menambahkan `scroll-mt-20` pada tiap section.
 - **2026-12-03:** Menyeragamkan tinggi semua `input` dan `select` (`h-11`), menghapus banner merah di tab Ganti Password, serta menambahkan tab **Konten Website** (`SiteContent` di Apps Script/Spreadsheet + `/api/admin/site-content`) agar Hero, Tentang Kami, Judul Section, Identitas, Kontak, Google Maps, dan Footer dapat diedit langsung dari Dashboard.
 - **2026-12-03:** Menambahkan input tanggal berita manual (`created_at`) di form tambah/edit berita, serta menambahkan manajemen CRUD **Layanan & Fasilitas** (tabel `Services` di Apps Script/Spreadsheet, API `/api/admin/services`, dan tab di Dashboard yang langsung tampil ke Landing Page).
 - **2026-12-03:** Menutup pendaftaran mandiri di `/login` dan `/register` (`403` pada `/api/auth/register`), serta memindahkan fitur pembuatan akun baru ke tab **Manajemen User** di Dashboard Admin (`+ Buat Akun` melalui `POST /api/admin/users`).
