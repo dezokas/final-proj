@@ -11,6 +11,7 @@ Dokumen ini digunakan setelah website rilis untuk mencatat rencana fitur baru, l
 - *(Belum ada bug tercatat)*
 
 ## Riwayat Perubahan
+- **2026-12-03:** Melengkapi [Footer.tsx](file:///c:/Users/Asus/Documents/School%20Projects/Final%20Project/src/components/Footer.tsx) menjadi tata letak 4 kolom berisi identitas & deskripsi usaha, navigasi lengkap, daftar fasilitas & layanan, kontak, jam operasional, serta tautan Google Maps dan Kelola Website.
 - **2026-12-03:** Memperbaiki indikator warna ungu aktif di Navbar (`src/components/Navbar.tsx`) agar otomatis mengikuti section aktif saat diklik maupun saat scroll (termasuk halaman `/berita`), serta menambahkan `scroll-mt-20` pada tiap section.
 - **2026-12-03:** Menyeragamkan tinggi semua `input` dan `select` (`h-11`), menghapus banner merah di tab Ganti Password, serta menambahkan tab **Konten Website** (`SiteContent` di Apps Script/Spreadsheet + `/api/admin/site-content`) agar Hero, Tentang Kami, Judul Section, Identitas, Kontak, Google Maps, dan Footer dapat diedit langsung dari Dashboard.
 - **2026-12-03:** Menambahkan input tanggal berita manual (`created_at`) di form tambah/edit berita, serta menambahkan manajemen CRUD **Layanan & Fasilitas** (tabel `Services` di Apps Script/Spreadsheet, API `/api/admin/services`, dan tab di Dashboard yang langsung tampil ke Landing Page).

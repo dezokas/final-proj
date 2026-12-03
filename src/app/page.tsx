@@ -51,7 +51,7 @@ export default async function HomePage() {
           mapSubtitle={headers.mapSubtitle}
         />
       </main>
-      <Footer brand={siteContent.brand} />
+      <Footer brand={siteContent.brand} services={services} />
     </div>
   );
 }
